@@ -265,6 +265,16 @@ fully built, now as a 9-page sequence (terminal-basics added as page 7 and use-c
 are listed in §9.
 
 ### Module 4 — The vibecoding workflow (`/course/04-workflow`)
+
+> **2026-11-30, solutions removed from the three use cases:** Pages 7–9 now end
+> after section 4, "Verify the output," followed by the next-page link.
+> Removed: event-recap section 5, model-automation sections 5–8 (including
+> "Skills used"), and coffee-dashboard section 5. The ledes and the unused
+> scoped styles were updated to match. The instructor keeps the full versions
+> offline, outside this repo. Do not restore solution content to these pages
+> without a request. Solution files under `cases/` remain in the repo.
+> Descriptions of the removed sections below are historical.
+
 Fully written and built 2026-08-19, originally as an 8-page sequence (~200 min
 total — a 2026-08-21 planning.html/specifying-the-task.html experiment briefly
 moved an "explore before you plan" section between the two pages before the
@@ -862,7 +872,7 @@ These are all worth adding in v2 once the content is proven. Building them in v1
 | Module 1 `/course/01-talking-to-ai` | ✅ Fully written (3 sub-pages + index; use-case removed 2026-11-18) |
 | Module 2 `/course/02-chat-to-agent` | ✅ Fully written (3 sub-pages + index) |
 | Module 3 `/course/03-setup` | ✅ All 9 sub-pages built (`why-move-beyond-browser`, `install-claude-code`, `install-macos`, `install-windows`, `login`, `using-vscode`, `terminal-basics`, `use-case-segmentation`, `appendix-opencode`) |
-| Module 4 `/course/04-workflow` | ✅ All 9 sub-pages built (`planning`, `information-environment`, `specifying-the-task`, `verify-before-you-trust`, `memory`, `helpful-tips`, `use-case-event-recap`, `use-case-model-automation`, `use-case-coffee-dashboard`) — all solution sections written |
+| Module 4 `/course/04-workflow` | ✅ All 9 sub-pages built (`planning`, `information-environment`, `specifying-the-task`, `verify-before-you-trust`, `memory`, `helpful-tips`, `use-case-event-recap`, `use-case-model-automation`, `use-case-coffee-dashboard`) — the three use cases show the task and verification only (solutions removed 2026-11-30) |
 | Module 5 `/course/05-scaling` | ✅ Overview and all 5 sub-pages built. 95 min core + optional 35 min |
 | Module 6 `/course/06-limits-and-ethics` | ✅ All 4 sub-pages built (`protect-the-information`, `control-agent-actions`, `real-cost`, `when-not-to-vibecode`) |
 | Chapter resources `/cases/*` | ✅ Downloadable files retained; standalone library and category pages removed for now |

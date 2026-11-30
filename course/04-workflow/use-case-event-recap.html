@@ -5,25 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Use case I: event recap generator · Module 4 · Vibecoding for Business School Students</title>
   <link rel="stylesheet" href="/assets/styles.css">
-  <style>
-    /* Scoped: give the embedded CLAUDE.md preview its own accent so it reads
-       as the pivotal artifact of Attempt 3, distinct from the yellow used by
-       the "what went wrong" pitfalls-inline boxes. */
-    .claude-md-preview {
-      --color-claude-md: #2f6b4f;
-      --color-claude-md-soft: #eaf4ee;
-      border-color: var(--color-claude-md);
-      background: var(--color-claude-md-soft);
-    }
-    .claude-md-preview .prompt-window-header {
-      background: var(--color-claude-md);
-      color: #fff;
-      border-bottom-color: var(--color-claude-md);
-    }
-    .claude-md-preview pre {
-      background: var(--color-claude-md-soft);
-    }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -72,7 +53,7 @@
         <h1>Use case I: Event recap generator</h1>
         <p class="lede">
           The same files and the same basic task can produce very different results depending on how you work with the agent.
-          In this case, you will try the task yourself, verify the output, and compare three different build processes.
+          In this case, you will try the task yourself and then verify the output.
         </p>
       </div>
 
@@ -165,180 +146,6 @@
 
       <p>
         Does your output pass all of the verification checks? Are you confident about the document (e.g., no false or missing information)? What do you think could be improved?
-      </p>
-
-      <h2>5. Three ways to build the same recap</h2>
-Now let us take a look how different workflows could generate different outputs. Three attempts:
-      <h3>Attempt 1 · Browser chat + one prompt</h3>
-
-      <p>
-        In the first attempt, I uploaded the three files to Claude in the browser and used a single prompt:
-      </p>
-
-      <div class="prompt-window">
-        <div class="prompt-window-header">Prompt used</div>
-        <pre><code>I am generating a recap for the fall 2025 case competition.
-Here are the relevant notes, the invitation to the case competition
-(with details about date, location, etc.), and a reference recap
-from fall 2024.
-
-Generate the 2025 recap for me.</code></pre>
-      </div>
-
-      <p>
-        Here is <a href="/cases/people/event-recap-attempt-1.docx" download>the output</a>. It looked plausible at first glance, but the verification checklist
-        exposed several problems.
-      </p>
-
-      <div class="pitfalls-inline">
-        <h4>What went wrong</h4>
-        <ul>
-          <li>
-            <strong>It included unnecessary details from the notes.</strong>
-            For example: <em>&ldquo;Phones were collected during the prep period.&rdquo;</em>
-            The fact is supported by the notes, but it does not belong in a polished club recap.
-          </li>
-          <li>
-            <strong>The tone could sound defensive.</strong>
-            The recap says the team <em>&ldquo;felt rushed at the end and didn't get a full run-through before presenting.&rdquo;</em>
-          </li>
-          <li>
-            <strong>Some language was more informal and evaluative than the reference.</strong>
-            For example: <em>&ldquo;we didn't, and it showed in how hard it was to read the judges&rdquo;</em>
-            and <em>&ldquo;Michigan's opening was noticeably sharper than ours.&rdquo;</em>
-          </li>
-          <li>
-            <strong>The structure and formatting did not fully match the reference.</strong>
-            It added a separate <em>&ldquo;The case&rdquo;</em> section and used different formatting choices.
-          </li>
-        </ul>
-      </div>
-
-      <p>
-        Claude had the source files, but many of the <strong>rules for a good recap were implicit</strong>.
-        It had to decide for itself what to include, how to frame weaker performance, whether to name people,
-        and how closely to imitate the reference.
-      </p>
-
-      <h3>Attempt 2 · Project folder + Plan mode + iteration</h3>
-
-      <p>
-        In the second attempt, I put the same files in a project folder and opened it in Claude Code.
-        I switched to <strong>Plan mode</strong> and gave Claude the same task:
-      </p>
-
-      <div class="prompt-window">
-        <div class="prompt-window-header">Prompt used</div>
-        <pre><code>I am generating a recap for the fall 2025 case competition.
-Here are the relevant notes, the invitation to the case competition
-(with details about date, location, etc.), and a reference recap
-from fall 2024.
-
-Generate the 2025 recap for me.</code></pre>
-      </div>
-
-      <p>
-        Because Claude could inspect the project before building, it asked clarifying questions during planning
-        &mdash; for example, what the consulting club should be called. I answered those questions, let it generate
-        a first draft, and then iterated on the result.
-      </p>
-
-      <div class="example">
-        <p><strong>For example, when the styling did not match the reference, I asked:</strong></p>
-        <pre><code>Compare the new recap with the reference document side by side.
-
-List every inconsistency in headings, tables, spacing, bullets,
-and overall formatting. Then fix those inconsistencies.</code></pre>
-      </div>
-
-      <p>
-        Here is <a href="/cases/people/event-recap-attempt-2.docx" download>the output</a>. It was much closer to the reference visually. But the deeper content and tone
-        problems were still there because I had never explicitly defined those rules.
-      </p>
-
-      <div class="pitfalls-inline">
-        <h4>What still went wrong</h4>
-        <ul>
-          <li>
-            <strong>It added unsupported or overly specific judgments.</strong>
-            The results table says: <em>&ldquo;Jordan opened strong; delivery was our clearest differentiator.&rdquo;</em>
-          </li>
-          <li>
-            <strong>It emphasized individual team members in ways that did not fit the desired institutional tone.</strong>
-            For example: <em>&ldquo;Marcus handled the financials calmly&rdquo;</em>.
-          </li>
-          <li>
-            <strong>The tone remained conversational and somewhat self-critical.</strong>
-            For example: <em>&ldquo;we left points on the table&rdquo;</em> and
-            <em>&ldquo;the question exposed that our number was not as well supported as the rest of the recommendation.&rdquo;</em>
-          </li>
-        </ul>
-      </div>
-
-      <p>
-  This output is not necessarily wrong. But a closer reading of the 2024 recap
-  suggests that it is not quite ideal: the reference never
-  names judges in its critique and is written more for an outward-facing audience,
-  emphasizing broader learnings and what the team should do next rather than
-  detailed self-reflection.
-</p>
-
-      <h3>Attempt 3 · Project folder + Project rules + iteration</h3>
-
-      <p>
-        The third attempt used the same project-folder setup, but before generating the recap, Claude was asked to
-        <strong>interview the user and create the project's rules</strong>.
-      </p>
-
-      <div class="prompt-window">
-        <div class="prompt-window-header">Prompt</div>
-        <pre><code>I am generating a recap for the fall 2025 case competition.
-The folder contains the relevant notes, the invitation to the case
-competition (with details about date, location, etc.), and a reference
-recap from fall 2024.
-
-I would like to generate a recap in the exact same style/format as
-the reference recap.
-
-Before we write anything, ask me the questions you'd need answered
-to write a good CLAUDE.md — the file that tells you the rules for
-this project every time you open it.</code></pre>
-      </div>
-
-      <p>
-        Claude's questions surfaced requirements that had never been made explicit. For example:
-      </p>
-
-      <ul>
-        <li>What should happen when important information is missing?</li>
-        <li>Should judges or competing teams be identified by name?</li>
-        <li>How closely should the output match the reference?</li>
-        <li>What tone should the recap use?</li>
-        <li>What output format is required?</li>
-        <li>Which details from the raw notes should be omitted?</li>
-      </ul>
-
-      <p>
-        After answering the questions, I reviewed and approved the generated <code>CLAUDE.md</code>
-        (<a href="/cases/people/CLAUDE.md" download>download it</a>).
-      </p>
-
-
-      <p>
-        Claude then planned and generated the recap
-        using both the source files and the project rules. Here is <a href="/cases/people/event-recap-attempt-3-final.docx" download>the output</a>. It was substantially better. It maintained a more professional tone, matched the reference more closely,
-        and explicitly highlighted missing information instead of quietly guessing or filling the gap.
-      </p>
-
-      <div class="callout warn">
-        <span class="callout-label">Good to Know</span>
-        If this were a one-time task, then you do not really need a claude.md or any documentation. However, in this case, by adding an intermediate step—creating a rule guide—you encourage the agent to think beyond the immediate task and identify the underlying rules, preferences, and assumptions that should govern the output.
-      </div>
-
-
-      <p>
-        The workflow and prompt demonstrated here can be improved in many ways, but the final takeaway is simple: good agentic work is rarely about finding one perfect prompt.
-        It is about creating the context, checkpoints, rules, and verification process that help the agent do the right work consistently.
       </p>
 
       <a class="next-cta" href="/course/04-workflow/use-case-model-automation.html">
