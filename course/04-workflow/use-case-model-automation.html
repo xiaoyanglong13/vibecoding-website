@@ -87,13 +87,14 @@
       versions of all three are linked below so you can follow along:</p>
       <ul>
         <li><a href="/cases/finance/trial_balance.csv" download><strong>trial_balance.csv</strong></a>
-        &mdash; April's trial balance exported from NetSuite. It contains roughly 100 GL accounts for a single month. Each month, you export a fresh version of this file and run the same update process again.</li>
+        &mdash; April's trial balance exported from NetSuite. It contains roughly 100 GL accounts. Income statement accounts reflect April activity; balance sheet accounts reflect April 30 ending balances, except beginning retained earnings. All amounts are in USD. The data represent a single reporting entity. Each month, you export a fresh version of this file and run the same update process again.</li>
         <li><a href="/cases/finance/account_mapping.csv" download><strong>account_mapping.csv</strong></a>
-        &mdash; a lookup table that tells the workflow where each GL account belongs in the model and whether its sign needs to be reversed. For example, an account might map to Revenue, COGS, or Accrued expenses. You maintain this file manually as new accounts are added to the chart of accounts.</li>
+        &mdash; a lookup table that tells the workflow where each GL account belongs in the model and a <code>sign_multiplier</code> of +1 or −1. Calculate each model value as <code>(credit - debit) × sign_multiplier</code>, then sum by model line. For example, an account might map to Revenue, COGS, or Accrued expenses. You maintain this file manually as new accounts are added to the chart of accounts.</li>
         <li><a href="/cases/finance/model_2026-03.xlsx" download><strong>model_2026-03.xlsx</strong></a>
         &mdash; the March version of the three-statement financial model. Its Inputs tab contains one column per month. January through March are already populated, while April is blank. The income statement, balance sheet, and cash flow statement all pull from Inputs, so filling in April automatically updates the rest of the model. After the April run, the updated file becomes the starting point for May.
  </li>
       </ul>
+      <p>The model uses simplified accounting assumptions documented in its README tab (including no dividends, asset disposals, new finance leases, or FX translation effects). January cash flow is not presented because December opening balances are unavailable.</p>
       <p>The main complication is that the mapping file is never perfectly current. New GL accounts may appear when the company opens a new entity, launches a product line, or signs a new lease. Those accounts require judgment about where they belong in the model. Sign conventions also differ: for example, revenue may appear as negative in the GL but positive in the model. The workflow can handle those sign changes mechanically, but it should surface new or unmapped accounts for human review rather than guessing.</p>
       <p>A sample of the trial balance:</p>
       <pre><code>account_number, account_name, period, debit, credit
@@ -114,7 +115,7 @@
         Then automate the April update using whatever workflow you are comfortable with.
         Do the best job you can. Your output should preserve the existing model, update it
         with the April trial balance, make it clear when human judgment is still needed,
-        and generate a short management summary of what changed this month, why it changed,
+        and generate a short management summary of what changed this month, what the available data suggest about why it changed,
         and any notable trends or issues to watch.
       </p>
 
@@ -168,7 +169,7 @@
           </tr>
           <tr>
             <td><strong>Management insights</strong></td>
-            <td>Does the output explain the most important changes this month, likely drivers, notable trends, and anything a manager should pay attention to?</td>
+            <td>Does the output explain the most important changes this month, supported or clearly labeled possible drivers, notable trends, and anything a manager should pay attention to?</td>
           </tr>
           <tr>
             <td><strong>Repeatability</strong></td>

@@ -1,5 +1,5 @@
 account_number,account_name,period,debit,credit
-10000,Cash - operating account,2026-04,2711413.99,0.0
+10000,Cash - operating account,2026-04,3686444.52,0.00
 10010,Cash - payroll account,2026-04,320200.52,0.0
 10020,Cash - money market,2026-04,791155.24,0.0
 10050,Cash - EU operating,2026-04,223532.27,0.0
@@ -7,14 +7,14 @@ account_number,account_name,period,debit,credit
 10100,AR - trade US,2026-04,970367.56,0.0
 10101,AR - trade EU,2026-04,414241.76,0.0
 10102,AR - trade APAC,2026-04,110153.98,0.0
-10110,AR - intercompany,2026-04,64009.79,0.0
+10110,AR - related parties,2026-04,64009.79,0.0
 10120,Allowance for doubtful accts,2026-04,0.0,49512.54
 10200,Inventory - raw materials,2026-04,634477.13,0.0
 10210,Inventory - WIP,2026-04,340171.05,0.0
 10220,Inventory - finished goods,2026-04,885534.23,0.0
 10300,Prepaid expenses,2026-04,79415.49,0.0
 10310,Prepaid insurance,2026-04,42445.04,0.0
-15010,PPE - buildings,2026-04,3349472.21,0.0
+15010,PPE - buildings (including finance lease ROU assets),2026-04,3349472.21,0.0
 15011,PPE - leasehold improvements,2026-04,281902.72,0.0
 15015,PPE - office furniture,2026-04,147443.03,0.0
 15020,PPE - machinery,2026-04,4054437.08,0.0
@@ -29,7 +29,7 @@ account_number,account_name,period,debit,credit
 20000,AP - trade US,2026-04,0.0,539222.73
 20001,AP - trade EU,2026-04,0.0,187073.01
 20002,AP - trade APAC,2026-04,0.0,61835.31
-20010,AP - intercompany,2026-04,0.0,33991.38
+20010,AP - related parties,2026-04,0.0,33991.38
 20100,Customer deposits,2026-04,0.0,27742.68
 21000,Accrued expenses,2026-04,0.0,152744.74
 21010,Accrued salaries,2026-04,0.0,137067.98
@@ -43,8 +43,8 @@ account_number,account_name,period,debit,credit
 24010,Current portion LT debt,2026-04,0.0,310177.8
 25000,Other long-term liabilities,2026-04,0.0,64370.15
 30000,Common stock,2026-04,0.0,493029.74
-31000,Additional paid-in capital,2026-04,0.0,1544110.16
-32000,Retained earnings - prior,2026-04,0.0,6353020.22
+31000,Additional paid-in capital,2026-04,0.00,1550148.06
+32000,Retained earnings - beginning of month,2026-04,0.00,7322012.85
 40000,Product revenue - US,2026-04,0.0,1898965.08
 40010,Product revenue - EU,2026-04,0.0,657396.84
 40020,Product revenue - APAC,2026-04,0.0,163113.23
