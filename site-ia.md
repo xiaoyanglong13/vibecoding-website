@@ -1,6 +1,6 @@
 > Learning-time estimates are no longer displayed sitewide. Keep module/page numbers and topic labels. Historical timing notes below describe earlier versions.
 
-# Vibecoding for Business School Students — Site Information Architecture
+# Building Business Solutions with AI — Site Information Architecture
 
 > A draft IA for the course website. Designed for **two audiences in one site**:
 > a *linear learner* taking the course end-to-end, and a *returning reference user* looking up a specific concept or recipe.
@@ -264,7 +264,7 @@ for now — a prioritized shot list exists in this session's history if revisite
 fully built, now as a 9-page sequence (terminal-basics added as page 7 and use-case-segmentation as page 8 on 2026-11-21) — no open threads on it. Next build priorities
 are listed in §9.
 
-### Module 4 — The vibecoding workflow (`/course/04-workflow`)
+### Module 4 — The AI-assisted workflow (`/course/04-workflow`)
 
 > **2026-11-30, solutions removed from the three use cases:** Pages 7–9 now end
 > after section 4, "Verify the output," followed by the next-page link.
@@ -884,3 +884,8 @@ These are all worth adding in v2 once the content is proven. Building them in v1
 3. If academic integrity/attribution is still wanted somewhere, it needs a
    new home — Module 6 dropped it when the user's own four pages replaced
    the originally planned outline (see Module 6's summary above).
+
+> **2026-12-03 — Rename:** The site title is now *Building Business Solutions with AI*
+> (header brand: *Building with AI*). Module 4 is "The AI-assisted workflow", and the
+> Module 6 page `when-not-to-vibecode` is titled "Know when to use a different approach".
+> The file name `when-not-to-vibecode.html` is kept so existing links still work.
