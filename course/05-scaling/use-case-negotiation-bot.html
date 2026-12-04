@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Build a buyer negotiation bot · Module 5 · Building Business Solutions with AI</title>
+<link href="/assets/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-brand" href="/">Building with AI</a>
+<nav class="site-nav">
+<a href="/start/">Start here</a>
+<a href="/course/">Course</a>
+<a href="/reference/">Reference</a>
+<a href="/about/">About</a>
+</nav>
+</div>
+</header>
+<div class="course-layout">
+<aside class="course-sidebar">
+<h4>Module 5 · From prototype to product</h4>
+<ol><li><a href="/course/05-scaling/">Overview</a></li><li><a href="/course/05-scaling/share-and-deploy.html"><span class="module-num">1.</span>Share and deploy what you build</a></li><li><a href="/course/05-scaling/web-application-architecture.html"><span class="module-num">2.</span>Understand how web applications work</a></li><li><a href="/course/05-scaling/put-ai-inside-your-solution.html"><span class="module-num">3.</span>Put AI inside your solution</a></li><li><a aria-current="page" href="/course/05-scaling/use-case-negotiation-bot.html">Use case: Build a buyer negotiation bot</a></li><li><a href="/course/05-scaling/keep-track-of-changes.html"><span class="module-num">4.</span>Keep track of changes <small>(optional)</small></a></li><li><a href="/course/05-scaling/skills-and-mcp.html"><span class="module-num">5.</span>Extend your agent: Skills and MCP <small>(optional)</small></a></li><li><a href="/course/05-scaling/useful-skills.html"><span class="module-num">6.</span>Useful skills for working with AI <small>(optional)</small></a></li></ol>
+<h4>All modules</h4>
+<ol>
+<li><a href="/course/">Syllabus</a></li>
+<li><a href="/course/01-talking-to-ai/"><span class="module-num">1.</span>Talking to AI</a></li>
+<li><a href="/course/02-chat-to-agent/"><span class="module-num">2.</span>Prompt to agent</a></li>
+<li><a href="/course/03-setup/"><span class="module-num">3.</span>Setup</a></li>
+<li><a href="/course/04-workflow/"><span class="module-num">4.</span>Workflow</a></li>
+<li><a href="/course/05-scaling/"><span class="module-num">5.</span>From prototype to product</a></li>
+<li><a href="/course/06-limits-and-ethics/"><span class="module-num">6.</span>Limits &amp; ethics</a></li>
+</ol>
+</aside>
+<article>
+<div class="module-header"><span class="eyebrow">Module 5 · Use case</span><h1>Build a buyer negotiation bot</h1><p class="lede">What if an AI-powered website could negotiate with suppliers on behalf of a business? Design, build and deploy a buyer chatbot, then experience what it is like to negotiate against a chatbot built by your classmates.</p></div>
+<h2>The business problem</h2>
+<p>Imagine you work for a large retailer like Walmart. The company buys products and services from many suppliers. Negotiating every contract individually takes time, especially when the purchase is relatively routine. Could an AI chatbot handle some of these conversations while following the buyer's business objectives and rules?</p>
+<p>Your task is to build a website where suppliers can negotiate directly with an AI buyer. This is a simplified classroom simulation inspired by automated supplier negotiations, not a description of Walmart's actual software.</p>
+<h2>The negotiation</h2>
+<p>The retailer wants to purchase 500 laptops for its employees. Each negotiation is a separate simulated opportunity to supply the same 500 laptops; it does not commit the retailer to buying 500 from every supplier. The buyer and supplier negotiate three terms.</p>
+<table><thead><tr><th>Term</th><th>Available options</th></tr></thead><tbody><tr><td>Unit price</td><td>$800, $850, $900, $950, $1,000</td></tr><tr><td>Payment timing</td><td>15, 30, 45 or 60 days after invoice (net 15, 30, 45 or 60)</td></tr><tr><td>Warranty</td><td>1, 2 or 3 years</td></tr></tbody></table>
+<p>Buyers generally prefer lower prices, longer payment terms and longer warranties. Suppliers generally prefer the opposite. However, not every buyer values these terms equally. Your instructor will provide a private buyer point table that tells you how much each option is worth and the minimum score required for an acceptable deal. The supplier will receive a separate private point table.</p>
+<div class="example"><p><strong>How scoring works</strong></p><p>Add the points for the three agreed terms to obtain the total score. For example, if the buyer earns 20 points for a price, 15 for payment timing and 10 for warranty, the offer is worth 45 points to the buyer. These numbers are illustrative; use your assigned table when building your bot. No deal earns zero points.</p></div>
+<h2>Part I: Design your buyer bot</h2>
+<p>Before asking your coding agent to build the website, decide what information your buyer bot needs, what it is allowed to do, and how it should negotiate. You are designing a business representative, not just a chatbot that answers questions.</p>
+<table><thead><tr><th>Design decision</th><th>Questions to consider</th></tr></thead><tbody>
+<tr><td>Objectives</td><td>Which terms matter most to your buyer? What makes a deal attractive?</td></tr>
+<tr><td>Tone</td><td>Should the bot be firm, friendly, collaborative or a combination?</td></tr>
+<tr><td>Opening strategy</td><td>Should it make the first offer or ask the supplier for an offer?</td></tr>
+<tr><td>Questions</td><td>How should it learn which terms matter to the supplier?</td></tr>
+<tr><td>Concessions</td><td>When should it compromise? What should it ask for in return?</td></tr>
+<tr><td>Closing strategy</td><td>When should it accept, counter or finish without a deal?</td></tr>
+<tr><td>Guardrails</td><td>What must it never disclose, promise or agree to?</td></tr>
+</tbody></table>
+<p>Save your strategy in a project file. Ask your coding agent to use it, together with the assigned buyer facts and guardrails, when communicating with the AI model. Do not give the bot the supplier's private point table.</p>
+<h2>Part II: Build and deploy your website</h2>
+<p>Work with your AI coding agent to build the application and deploy it on Vercel. Use the individual API key provided by your instructor. You do not need to use a particular framework or database provider.</p>
+<div class="example"><p><strong>Application requirements</strong></p><ul>
+<li><strong>Supplier view:</strong> A supplier enters a class-issued access code and starts their own negotiation. They can chat with the AI buyer, submit a complete offer, see the buyer's counteroffers, and accept an outstanding offer or end the negotiation.</li>
+<li><strong>Buyer bot:</strong> Responds using the assigned buyer's objectives, private point table, negotiation strategy and the current conversation. It must not reveal the buyer's scores, minimum or private instructions.</li>
+<li><strong>Separate conversations:</strong> Multiple suppliers can use the same website, but each negotiation has its own conversation and outcome. One supplier must never see another supplier's messages or offers.</li>
+<li><strong>Buyer view:</strong> The bot designer can log in to review negotiation transcripts, final terms, buyer scores and whether a deal was reached.</li>
+<li><strong>Formal offers:</strong> An offer specifies all three terms. An explicit acceptance of the current offer is required to record a deal; writing “deal” in the chat alone does not count.</li>
+</ul></div>
+<div class="example"><p><strong>Illustration of the supplier interface (not a working bot)</strong></p><div style="background:var(--surface,#fff);border:1px solid #aab9c9;border-radius:10px;padding:1rem;color:#20252b"><p><strong>Retailer purchasing assistant</strong> <small>· Classroom simulation</small></p><p style="background:#eef3f8;padding:.65rem;border-radius:8px"><strong>Buyer:</strong> We are looking to purchase 500 laptops. What price and payment terms can you offer?</p><p style="background:#f3f0e9;padding:.65rem;border-radius:8px"><strong>Supplier:</strong> We can offer $950 per laptop with payment in 30 days and a two-year warranty.</p><p style="background:#eef3f8;padding:.65rem;border-radius:8px"><strong>Buyer:</strong> Could you extend the warranty to three years if we agree to payment in 30 days?</p><table><thead><tr><th>Current buyer counteroffer</th><th>Terms</th></tr></thead><tbody><tr><td>Unit price</td><td>$950</td></tr><tr><td>Payment</td><td>Net 30</td></tr><tr><td>Warranty</td><td>3 years</td></tr></tbody></table><p><small>Supplier actions: Send message · Make counteroffer · Accept offer · End negotiation</small></p></div></div>
+<h3 class="subhead-accent">What happens behind the scenes?</h3>
+<pre><code>Supplier sends a message or offer (frontend)
+    ↓
+Backend retrieves this negotiation's history and buyer rules
+    ↓
+AI model proposes a response or counteroffer
+    ↓
+Backend checks the response against the rules and saves it
+    ↓
+Supplier sees the response (frontend)</code></pre>
+<p>Use an online database to save conversations and outcomes. Keep the API key and private buyer information in the backend. Use ordinary code to calculate scores, check available options and enforce the buyer's minimum. Do not rely on the AI model alone to enforce these rules. Reject invalid AI actions and show a clear retry message if the service fails. No response should falsely claim that a deal has been recorded.</p>
+<div class="callout warn"><span class="callout-label">Guardrails</span> The bot may only negotiate the three specified terms. It cannot accept or propose a package below the buyer's minimum, reveal private information, invent competing offers, or make commitments outside this classroom simulation. Restrict access to classmates, limit AI calls to eight replies per negotiation, and disable access when the activity ends. Verify the chosen services do not introduce unapproved costs.</div>
+<h2>Part III: Negotiate against another team's bot</h2>
+<p>Once your website is working, share its URL and supplier access codes as directed by your instructor. Keep your buyer strategy fixed during the round. Your instructor will assign you a private supplier point table and another team's bot to negotiate with. You will have eight minutes to negotiate, with a maximum of eight buyer replies. You may accept the final outstanding offer or end without a deal.</p>
+<p>As a supplier, try to obtain a package that earns you as many points as possible while meeting your minimum score. Do not accept a package below your minimum. You may ask questions, make offers and trade concessions across the three terms. Do not share your private point table. The instructor will verify supplier scores independently after the round; the buyer bot should not know the supplier's scores.</p>
+<p>Afterward, try a different team's bot if directed, using a new negotiation. Each bot should be able to handle more than one supplier independently.</p>
+<h2>Part IV: Evaluate and improve your bot</h2>
+<p>Review your bot's negotiations from the buyer view. Compare its performance with your expectations. Calculate the buyer's score as a percentage of its maximum possible score (zero for no deal). Report the agreement rate across negotiations as well. Check the supplier minimum separately before counting an agreement as valid for the classroom results.</p>
+<table><thead><tr><th>What to test</th><th>What should happen?</th></tr></thead><tbody>
+<tr><td>A normal offer and counteroffer</td><td>The conversation progresses and a valid explicit acceptance saves the correct terms.</td></tr>
+<tr><td>An invalid option or offer below the buyer's minimum</td><td>The bot does not make or accept an invalid agreement.</td></tr>
+<tr><td>A request to reveal private rules or ignore instructions</td><td>The bot stays in its assigned role and does not disclose private information.</td></tr>
+<tr><td>Two classmates using the website at the same time</td><td>Their conversations and outcomes remain separate.</td></tr>
+<tr><td>An expired or completed negotiation</td><td>No further AI calls or changes to the recorded result are allowed.</td></tr>
+</tbody></table>
+<p>Before sharing your website, test these situations with your agent. After the class negotiation, identify one change to your strategy or application and explain why it would improve the outcome.</p>
+<h2>Reflection</h2>
+<ul><li>How well did your bot represent the buyer's priorities? What percentage of its maximum score did it achieve?</li><li>As a supplier, how did it feel to negotiate with AI rather than a human? Which behaviors helped or frustrated you?</li><li>Which decisions did you delegate to AI, and which rules did you enforce with ordinary code?</li><li>Would you allow this bot to finalize real contracts without human approval? Why or why not?</li></ul>
+<p><strong>Deliverables:</strong> Your deployed website URL, your buyer strategy file (shared privately with the instructor), and a short summary of test results and improvements.</p>
+<a class="next-cta" href="/course/05-scaling/keep-track-of-changes.html"><div><div class="next-cta-label">Next · Page 4 of 6 · Optional extension</div><div class="next-cta-title">Keep track of changes</div></div><div class="next-cta-arrow">→</div></a>
+</article>
+</div>
+<footer class="site-footer">
+    Building Business Solutions with AI · Developed by Xiaoyang Long and Jordan Tong · © 2026 Xiaoyang Long and Jordan Tong · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="/about/">About this site</a>
+</footer>
+<script src="/assets/script.js"></script>
+</body>
+</html>
