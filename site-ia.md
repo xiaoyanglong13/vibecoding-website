@@ -73,8 +73,7 @@ Pages marked ✅ are built and have content. Pages marked 🚧 are stubs or plac
 │   │   ├── /course/05-scaling/put-ai-inside-your-solution (page 3, core)                 ✅
 │   │   ├── /course/05-scaling/keep-track-of-changes        (page 4, optional)             ✅
 │   │   ├── /course/05-scaling/skills-and-mcp               (page 5, optional)             ✅
-│   │   ├── /course/05-scaling/useful-skills               (page 6, optional)             ✅
-│   │   └── /course/05-scaling/customer-feedback-demo      (classroom demo, no longer linked from page 2 as of 2026-12-04) ✅
+│   │   └── /course/05-scaling/useful-skills               (page 6, optional)             ✅
 │   └── /course/06-limits-and-ethics                                                       ✅ all 5 sub-pages built
 │       ├── /course/06-limits-and-ethics/protect-the-information                          ✅
 │       ├── /course/06-limits-and-ethics/control-agent-actions                            ✅
@@ -601,8 +600,8 @@ around a customer feedback running example. New page order: 1 Share and deploy
 (core), 2 Understand how web applications work (core, new
 `web-application-architecture.html`), 3 Put AI inside your solution (core),
 4 Keep track of changes (now optional), 5 Skills and MCP (optional), 6 Useful
-skills (optional). New `customer-feedback-demo.html` is a classroom demo that
-stores fictional records in the browser and makes no AI calls. Sidebars, page
+skills (optional). The `customer-feedback-demo.html` classroom demo that shipped with the package was
+later deleted (the page 2 exercise now has students build their own site). Sidebars, page
 labels, the syllabus row, and the "All modules" sidebars site-wide use the new
 title. The status note and build narrative below predate this change.
 
@@ -886,7 +885,7 @@ These are all worth adding in v2 once the content is proven. Building them in v1
 | Module 2 `/course/02-chat-to-agent` | ✅ Fully written (3 sub-pages + index) |
 | Module 3 `/course/03-setup` | ✅ All 9 sub-pages built (`why-move-beyond-browser`, `install-claude-code`, `install-macos`, `install-windows`, `login`, `using-vscode`, `terminal-basics`, `use-case-segmentation`, `appendix-opencode`) |
 | Module 4 `/course/04-workflow` | ✅ All 9 sub-pages built (`planning`, `information-environment`, `specifying-the-task`, `verify-before-you-trust`, `memory`, `helpful-tips`, `use-case-event-recap`, `use-case-model-automation`, `use-case-coffee-dashboard`) — the three use cases show the task and verification only (solutions removed 2026-11-30) |
-| Module 5 `/course/05-scaling` | ✅ Overview and all 6 sub-pages built (3 core, 3 optional) plus `customer-feedback-demo` classroom demo; retitled "From prototype to product" 2026-12-04 |
+| Module 5 `/course/05-scaling` | ✅ Overview and all 6 sub-pages built (3 core, 3 optional); demo file removed 2026-12-04; retitled "From prototype to product" 2026-12-04 |
 | Module 6 `/course/06-limits-and-ethics` | ✅ All 4 sub-pages built (`protect-the-information`, `control-agent-actions`, `real-cost`, `when-not-to-vibecode`) |
 | Chapter resources `/cases/*` | ✅ Downloadable files retained; standalone library and category pages removed for now |
 | Reference `/reference` | 🚧 Stub with planned sections listed |
