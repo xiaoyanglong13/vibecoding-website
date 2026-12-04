@@ -67,12 +67,14 @@ Pages marked ✅ are built and have content. Pages marked 🚧 are stubs or plac
 │   │   ├── /course/04-workflow/use-case-event-recap        (Use case I)                  ✅
 │   │   ├── /course/04-workflow/use-case-model-automation    (Use case II)                ✅
 │   │   └── /course/04-workflow/use-case-coffee-dashboard    (Use case III)               ✅
-│   ├── /course/05-scaling                                                                 ✅ all 5 sub-pages built
-│   │   ├── /course/05-scaling/keep-track-of-changes        (page 1)                       ✅
-│   │   ├── /course/05-scaling/share-and-deploy            (page 2, core)                 ✅
-│   │   ├── /course/05-scaling/put-ai-inside-your-solution (page 3, advanced core)        ✅
-│   │   ├── /course/05-scaling/skills-and-mcp               (page 4, optional)             ✅
-│   │   └── /course/05-scaling/useful-skills               (page 5, optional)             ✅
+│   ├── /course/05-scaling                                                                 ✅ all 6 sub-pages built
+│   │   ├── /course/05-scaling/share-and-deploy            (page 1, core)                 ✅
+│   │   ├── /course/05-scaling/web-application-architecture (page 2, core)                ✅
+│   │   ├── /course/05-scaling/put-ai-inside-your-solution (page 3, core)                 ✅
+│   │   ├── /course/05-scaling/keep-track-of-changes        (page 4, optional)             ✅
+│   │   ├── /course/05-scaling/skills-and-mcp               (page 5, optional)             ✅
+│   │   ├── /course/05-scaling/useful-skills               (page 6, optional)             ✅
+│   │   └── /course/05-scaling/customer-feedback-demo      (classroom demo, linked from page 2) ✅
 │   └── /course/06-limits-and-ethics                                                       ✅ all 5 sub-pages built
 │       ├── /course/06-limits-and-ethics/protect-the-information                          ✅
 │       ├── /course/06-limits-and-ethics/control-agent-actions                            ✅
@@ -592,7 +594,18 @@ course-page copies carry the same updated chips.
 > as history, not as the current map (the section headers just below are
 > current).
 
-### Module 5 — Scaling up (`/course/05-scaling`)
+### Module 5 — From prototype to product (`/course/05-scaling`)
+**Update (2026-12-04):** Module retitled "From prototype to product" and
+restructured from a supplied package (`module-5-customer-feedback.zip`) built
+around a customer feedback running example. New page order: 1 Share and deploy
+(core), 2 Understand how web applications work (core, new
+`web-application-architecture.html`), 3 Put AI inside your solution (core),
+4 Keep track of changes (now optional), 5 Skills and MCP (optional), 6 Useful
+skills (optional). New `customer-feedback-demo.html` is a classroom demo that
+stores fictional records in the browser and makes no AI calls. Sidebars, page
+labels, the syllabus row, and the "All modules" sidebars site-wide use the new
+title. The status note and build narrative below predate this change.
+
 **Current status (2026-11-10):** Overview and all five sub-pages
 are built. `keep-track-of-changes.html` (25 minutes) covers Git/GitHub,
 checkpoints, inspecting changes, careful recovery, and a save/change/break/recover
@@ -873,7 +886,7 @@ These are all worth adding in v2 once the content is proven. Building them in v1
 | Module 2 `/course/02-chat-to-agent` | ✅ Fully written (3 sub-pages + index) |
 | Module 3 `/course/03-setup` | ✅ All 9 sub-pages built (`why-move-beyond-browser`, `install-claude-code`, `install-macos`, `install-windows`, `login`, `using-vscode`, `terminal-basics`, `use-case-segmentation`, `appendix-opencode`) |
 | Module 4 `/course/04-workflow` | ✅ All 9 sub-pages built (`planning`, `information-environment`, `specifying-the-task`, `verify-before-you-trust`, `memory`, `helpful-tips`, `use-case-event-recap`, `use-case-model-automation`, `use-case-coffee-dashboard`) — the three use cases show the task and verification only (solutions removed 2026-11-30) |
-| Module 5 `/course/05-scaling` | ✅ Overview and all 5 sub-pages built. 95 min core + optional 35 min |
+| Module 5 `/course/05-scaling` | ✅ Overview and all 6 sub-pages built (3 core, 3 optional) plus `customer-feedback-demo` classroom demo; retitled "From prototype to product" 2026-12-04 |
 | Module 6 `/course/06-limits-and-ethics` | ✅ All 4 sub-pages built (`protect-the-information`, `control-agent-actions`, `real-cost`, `when-not-to-vibecode`) |
 | Chapter resources `/cases/*` | ✅ Downloadable files retained; standalone library and category pages removed for now |
 | Reference `/reference` | 🚧 Stub with planned sections listed |

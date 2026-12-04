@@ -1,201 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Share and deploy what you build · Module 5 · Building Business Solutions with AI</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Share and deploy what you build · Module 5 · Building Business Solutions with AI</title>
+<link href="/assets/styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-brand" href="/">Building with AI</a>
-      <nav class="site-nav">
-        <a href="/start/">Start here</a>
-        <a href="/course/">Course</a>
-        <a href="/reference/">Reference</a>
-        <a href="/about/">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="course-layout">
-    <aside class="course-sidebar">
-      <h4>Module 5 · Scaling up</h4>
-      <ol>
-        <li><a href="/course/05-scaling/">Overview</a></li>
-        <li><a href="/course/05-scaling/keep-track-of-changes.html"><span class="module-num">1.</span>Keep track of changes</a></li>
-        <li><a href="/course/05-scaling/share-and-deploy.html" aria-current="page"><span class="module-num">2.</span>Share and deploy</a></li>
-        <li><a href="/course/05-scaling/put-ai-inside-your-solution.html"><span class="module-num">3.</span>Put AI inside your solution</a></li>
-        <li><a href="/course/05-scaling/skills-and-mcp.html"><span class="module-num">4.</span>Skills and MCP <small>(optional)</small></a></li>
-        <li><a href="/course/05-scaling/useful-skills.html"><span class="module-num">5.</span>Useful skills <small>(optional)</small></a></li>
-      </ol>
-      <h4>All modules</h4>
-      <ol>
-        <li><a href="/course/">Syllabus</a></li>
-        <li><a href="/course/01-talking-to-ai/"><span class="module-num">1.</span>Talking to AI</a></li>
-        <li><a href="/course/02-chat-to-agent/"><span class="module-num">2.</span>Prompt to agent</a></li>
-        <li><a href="/course/03-setup/"><span class="module-num">3.</span>Setup</a></li>
-        <li><a href="/course/04-workflow/"><span class="module-num">4.</span>Workflow</a></li>
-        <li><a href="/course/05-scaling/"><span class="module-num">5.</span>Scaling up</a></li>
-        <li><a href="/course/06-limits-and-ethics/"><span class="module-num">6.</span>Limits &amp; ethics</a></li>
-      </ol>
-    </aside>
-
-    <article>
-      <div class="module-header">
-        <span class="eyebrow">Module 5 · Page 2 of 5</span>
-        <h1>Share and deploy what you build</h1>
-        <p class="lede">You've built an application that works on your computer. But how can someone else use it? In this lesson, you'll publish a website with GitHub Pages, learn how to update it safely, and explore Vercel as a way to prepare for applications with AI features.</p>
-      </div>
-
-      <h2>It works on your computer. Now what?</h2>
-      <p>Think back to the coffee shop dashboard from Module 4. You can open it in your browser, explore charts, and change filters. The coffee shop owner asks you to send a link so they can try it.</p>
-      <p>You send <code>http://localhost:3000</code>. They click it, but nothing appears. <strong>Why?</strong> <code>localhost</code> refers to the computer where a program is running. It isn't a public address for your dashboard.</p>
-      <p><strong>Deployment</strong> means making a version of your project available in an environment where other people can access it. <strong>Hosting</strong> is the service that makes the website available; a <strong>URL</strong> is its web address.</p>
-      <div class="example">
-        <p><strong>Before:</strong> your dashboard runs only on your computer, perhaps at <code>http://localhost:3000</code>.</p>
-        <p><strong>After:</strong> you can share a website address such as <code>https://yourname.github.io/coffee-dashboard/</code>. Others can open it in their browsers.</p>
-        <p>These addresses are examples. Your actual URL depends on your GitHub username and repository name.</p>
-      </div>
-
-      <h2>GitHub can host your website, too</h2>
-      <p>In the previous lesson, you learned that <strong>Git</strong> tracks changes and <strong>GitHub</strong> stores your repository online. GitHub also has a website-hosting service called <strong>GitHub Pages</strong>. For a simple website, you may not need another platform.</p>
-      <pre><code>Build and test locally
-        ↓
-Commit and push to GitHub
-        ↓
-Publish with GitHub Pages
-        ↓
-Share your website URL</code></pre>
-      <p>GitHub Pages is well suited to <strong>static websites</strong>: websites made from HTML, CSS, JavaScript, images, and other files delivered to visitors' browsers. Static doesn't mean uninteractive. A dashboard with filters, charts, or a calculator can still be a static website if its functionality runs in the browser.</p>
-      <div class="callout warn">
-        <span class="callout-label">Important distinction</span>
-        GitHub Pages does <strong>not</strong> run a persistent application server or your own server-side Python, PHP, or Node.js code. A project requiring a backend, private database access, user authentication logic, or securely stored API credentials usually needs additional services. We return to this when discussing AI APIs in the next lesson.
-      </div>
-
-      <h2>Deploy a simple website with GitHub Pages</h2>
-      <p>Let's use a small HTML/CSS/JavaScript project. You can use a simple dashboard, portfolio, or calculator, as long as it has no confidential data or backend requirements.</p>
-      <h3 class="subhead-accent">Step 1: Ask your agent to check the project</h3>
-      <p>Before publishing, check what kind of project you have. A plain HTML site is the easiest place to start; frameworks may need an extra build step.</p>
-      <div class="prompt-window">
-        <div class="prompt-window-header">Prompt</div>
-        <pre><code>I want to publish this project using GitHub Pages.
-
-Before changing anything:
-1. Inspect how this project runs.
-2. Tell me whether it can work as a static website.
-3. Identify its entry point (such as index.html),
-   assets, and any build steps.
-4. Check for private data, passwords, and API keys.
-5. Propose the simplest safe deployment plan.
-
-Do not make the repository public or publish anything
-without my approval.</code></pre>
-      </div>
-      <h3 class="subhead-accent">Step 2: Put the website on GitHub</h3>
-      <p>Use what you learned on Page 1 to commit the verified project and push it to a GitHub repository. For the simplest example, put <code>index.html</code> in the repository's root folder, alongside any necessary CSS, JavaScript, and assets. A basic project might look like this:</p>
-      <div class="example">
-        <pre><code>coffee-dashboard/
-├── index.html
-├── styles.css
-├── script.js
-└── data/
-    └── sample-sales.csv</code></pre>
-        <p>Notice that the data file will be part of the published website if the page uses it. Use only data that is safe to make public.</p>
-      </div>
-      <h3 class="subhead-accent">Step 3: Turn on GitHub Pages</h3>
-      <ol>
-        <li>Open the repository on GitHub and select <strong>Settings</strong>.</li>
-        <li>In the sidebar, open <strong>Pages</strong>.</li>
-        <li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>.</li>
-        <li>Select the branch containing your website (often <code>main</code>) and the <code>/(root)</code> folder; then click <strong>Save</strong>.</li>
-        <li>When publishing finishes, open the site URL shown in Pages settings.</li>
-      </ol>
-      <p>For a project site, the default address is usually <code>https://USERNAME.github.io/REPOSITORY/</code>. Publishing can take a few minutes. See the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">official GitHub Pages instructions</a> if the interface changes.</p>
-
-
-
-
-      <h2>Before you share: Check what others can see</h2>
-      <p>Publishing is not just a technical step. Once others can open your application, you have to think about its data, functionality, and audience.</p>
-      <ul>
-        <li><strong>Data:</strong> Remove confidential information and use anonymized or sample data. Files served by a public site can generally be downloaded by visitors.</li>
-        <li><strong>Secrets:</strong> Never publish API keys, passwords, or private credentials in website files. Moving a key into browser-side JavaScript or a frontend environment variable does not make it secret.</li>
-        <li><strong>Access:</strong> A GitHub Pages website is generally publicly accessible. A private repository does not automatically make the published site private.</li>
-        <li><strong>Functionality:</strong> Test the actual URL in another browser or on another device. Check charts, links, mobile layout, and data loading.</li>
-        <li><strong>Maintenance:</strong> Know which repository and branch power the live site, and be aware of hosting limits and any costs associated with additional services.</li>
-      </ul>
-      <div class="callout warn">
-        <span class="callout-label">Remember</span>
-        Only publish a project that you are comfortable sharing publicly. GitHub Pages is a good learning platform for public demonstrations, not a substitute for access control when an application contains sensitive business information.
-      </div>
-
-      <h2>What if your dashboard uses confidential company data?</h2>
-      <p>Suppose you build a sales dashboard for a company and want to share it with a client. The dashboard uses real transaction data, including sales figures, prices, and customer information.</p>
-      <p>You cannot simply publish the entire dataset on GitHub Pages. Even if the raw data is not visible on the screen, files included in the published website may still be accessible to visitors.</p>
-      <p><strong>What should you do?</strong> It depends on what information the client needs and who is allowed to see it.</p>
-      <table>
-        <thead><tr><th>Approach</th><th>When to use it</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Publish only approved summaries</strong></td><td>If the client only needs aggregate results, such as sales trends or category totals, prepare those summaries internally and publish only the information approved for sharing. GitHub Pages may be sufficient.</td></tr>
-          <tr><td><strong>Require users to log in</strong></td><td>If the dashboard itself contains confidential information, use an application with authentication and access controls so only authorized clients can view it.</td></tr>
-          <tr><td><strong>Keep the data on a secure backend</strong></td><td>If clients need interactive access to confidential or frequently updated data, keep the underlying records in a protected database. The application retrieves and displays only the information each client is authorized to see.</td></tr>
-        </tbody>
-      </table>
-      <div class="example">
-        <p><strong>Example: A consulting firm serving several retailers</strong></p>
-        <p>Each retailer should be able to log in and explore its own sales performance, but should never see another retailer's data. The dashboard could be hosted on Vercel, with a backend that verifies users' permissions before retrieving and returning the appropriate data.</p>
-      </div>
-      <p><strong>Remember:</strong> A private GitHub repository does not automatically make a published GitHub Pages website private. Similarly, deploying on Vercel does not automatically make your application secure. Authentication, permissions, and data protection must be designed into the application.</p>
-
-
-      <h2>Going further: Deploy with Vercel</h2>
-      <p>GitHub Pages is a good starting point, but you'll eventually want to build applications that do more than run code in a visitor's browser. For example, the next lesson will explore adding an AI feature that sends a request to a language model. That usually requires a <strong>server-side component</strong> so your API key isn't exposed to visitors.</p>
-      <p><strong>Vercel</strong> is another hosting and deployment platform. Like GitHub Pages, it can publish a simple website. Unlike GitHub Pages, it also supports <strong>server-side functions</strong> that can communicate with APIs and other services. You can keep your code on GitHub and connect the same repository to Vercel. You do not need to abandon Git or GitHub.</p>
-      <div class="example">
-        <p><strong>Two ways to publish the same project:</strong></p>
-        <pre><code>Local project
-    ↓
-GitHub repository
-    ├──→ GitHub Pages  → Static website
-    └──→ Vercel        → Website + optional server-side functions</code></pre>
-        <p>For now, both can serve your simple dashboard. Later, Vercel can also run a backend function that makes an AI API call without placing the API key in the website's browser code.</p>
-      </div>
-
-
-      <h3 class="subhead-accent">Why Vercel matters for the next lesson</h3>
-      <p>Suppose you add a button to your coffee shop dashboard labeled <em>Summarize this month's sales with AI</em>. The browser needs to send the request somewhere. In a common architecture, a server-side function receives the request, calls the AI provider using a secret API key, and sends the result back to the browser.</p>
-      <pre><code>User's browser → Your Vercel function → AI API
-       ↑                                    │
-       └──────── AI-generated summary ──────┘</code></pre>
-      <p>Vercel lets you configure <strong>environment variables</strong> for server-side code, rather than putting secrets directly in browser JavaScript. But remember: environment variables included in client-side builds are <strong>not secret</strong>, and a secure design also needs appropriate authorization, input limits, and cost controls.</p>
-
-
-      <h2>Exercise: Publish and update a website</h2>
-      <p>Choose a simple static project—perhaps a dashboard or calculator built earlier in the course. Work through the following steps:</p>
-      <ol>
-        <li>Ask your agent to inspect the project and confirm that it can be deployed through GitHub Pages.</li>
-        <li>Check for private data and secrets. Commit and push the verified website to GitHub.</li>
-        <li>Enable GitHub Pages and open the published site.</li>
-        <li>Visit the link from another browser or device and verify that the key features work.</li>
-        <li>Make one small visible change (such as editing a heading), test it locally, push it, and confirm the live site updates.</li>
-      </ol>
-      <p><strong>Optional extension:</strong> Import the same GitHub repository into Vercel, open its new URL, and compare what the two deployment platforms do. You do not need to add AI functionality yet.</p>
-
-      <a class="next-cta" href="/course/05-scaling/put-ai-inside-your-solution.html">
-        <div>
-          <div class="next-cta-label">Next · Page 3 of 5</div>
-          <div class="next-cta-title">Put AI inside your solution</div>
-        </div>
-        <div class="next-cta-arrow">→</div>
-      </a>
-    </article>
-  </div>
-
-  <footer class="site-footer">
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-brand" href="/">Building with AI</a>
+<nav class="site-nav">
+<a href="/start/">Start here</a>
+<a href="/course/">Course</a>
+<a href="/reference/">Reference</a>
+<a href="/about/">About</a>
+</nav>
+</div>
+</header>
+<div class="course-layout">
+<aside class="course-sidebar">
+<h4>Module 5 · From prototype to product</h4>
+<ol><li><a href="/course/05-scaling/">Overview</a></li><li><a aria-current="page" href="/course/05-scaling/share-and-deploy.html"><span class="module-num">1.</span>Share and deploy what you build</a></li><li><a href="/course/05-scaling/web-application-architecture.html"><span class="module-num">2.</span>Understand how web applications work</a></li><li><a href="/course/05-scaling/put-ai-inside-your-solution.html"><span class="module-num">3.</span>Put AI inside your solution</a></li><li><a href="/course/05-scaling/keep-track-of-changes.html"><span class="module-num">4.</span>Keep track of changes <small>(optional)</small></a></li><li><a href="/course/05-scaling/skills-and-mcp.html"><span class="module-num">5.</span>Extend your agent: Skills and MCP <small>(optional)</small></a></li><li><a href="/course/05-scaling/useful-skills.html"><span class="module-num">6.</span>Useful skills for working with AI <small>(optional)</small></a></li></ol>
+<h4>All modules</h4>
+<ol>
+<li><a href="/course/">Syllabus</a></li>
+<li><a href="/course/01-talking-to-ai/"><span class="module-num">1.</span>Talking to AI</a></li>
+<li><a href="/course/02-chat-to-agent/"><span class="module-num">2.</span>Prompt to agent</a></li>
+<li><a href="/course/03-setup/"><span class="module-num">3.</span>Setup</a></li>
+<li><a href="/course/04-workflow/"><span class="module-num">4.</span>Workflow</a></li>
+<li><a href="/course/05-scaling/"><span class="module-num">5.</span>From prototype to product</a></li>
+<li><a href="/course/06-limits-and-ethics/"><span class="module-num">6.</span>Limits &amp; ethics</a></li>
+</ol>
+</aside>
+<article><div class="module-header"><span class="eyebrow">Module 5 · Page 1 of 6</span><h1>Share and deploy what you build</h1><p class="lede">You have built a solution that works on your computer. Now learn how to make it available to others, update it, and understand what you are actually publishing.</p></div><h2>It works on your computer. Now what?</h2><p>The coffee shop owner wants customers to access your new feedback form through a link or a QR code. You send <code>http://localhost:3000</code>, but it does not work on their computer. <code>localhost</code> refers to the device on which the browser is running. A local file path is similarly not a public web address.</p><p><strong>Hosting</strong> makes your website available over a network. <strong>Deployment</strong> is the process of preparing and publishing a particular version of your project. A <strong>URL</strong> is the address users open in a browser.</p><h2>Different ways to share a solution</h2><table><thead><tr><th>Approach</th><th>What users receive</th><th>Trade-off</th></tr></thead><tbody><tr><td>Send an HTML file</td><td>A separate copy</td><td>Updates are not synchronized; dependencies may be missing.</td></tr><tr><td>Share a GitHub repository</td><td>Source files</td><td>Users may need to download and run the project.</td></tr><tr><td>Host a website</td><td>A URL</td><td>Users access a deployed version without installing the project.</td></tr><tr><td>Host a private application</td><td>A URL with controlled access</td><td>Requires suitable authentication and authorization.</td></tr></tbody></table><h2>What do GitHub and Vercel do?</h2><p>Git is a tool for tracking file changes. GitHub stores repositories online. Vercel is a hosting and deployment platform. A browser retrieves and displays the website. A domain name is a human-friendly address, such as <code>build.wisconsin210.com</code>.</p><div class="example"><pre><code>Your computer (edit and test)
+       ↓ upload or push
+GitHub (optional source repository)
+       ↓ deploy
+Vercel (hosts the deployed application)
+       ↓ website URL
+Users' browsers</code></pre><p>You can also deploy directly from your computer to Vercel without GitHub. GitHub is useful for repeatable updates, not a prerequisite for hosting.</p></div><h2>Static websites and applications with a backend</h2><p>A static website delivers files such as HTML, CSS, JavaScript and images to a browser. Static does not mean uninteractive: filters and calculators can run entirely in the browser. A backend performs work outside the browser, such as checking permissions or calling a paid AI service.</p><table><thead><tr><th>Capability</th><th>GitHub Pages</th><th>Vercel</th></tr></thead><tbody><tr><td>Host HTML and interactive browser code</td><td>Yes</td><td>Yes</td></tr><tr><td>Run your own server-side functions</td><td>No</td><td>Yes</td></tr><tr><td>Keep API credentials in server-side code</td><td>Needs separate backend</td><td>Supported with appropriate configuration</td></tr><tr><td>Connect to protected data through backend logic</td><td>Needs separate backend</td><td>Supported with external storage/service</td></tr></tbody></table><p>We will use Vercel as our main platform because it also supports the architecture we will explore in the next two lessons. GitHub Pages remains a useful option for static sites.</p><h2>Deploy a simple website with Vercel</h2><h3 class="subhead-accent">Step 1: Inspect your project</h3><p>Choose a small dashboard, calculator or feedback form with synthetic data. Ask your agent to identify the files needed for deployment and test the project locally. A plain HTML project typically has an <code>index.html</code> entry point, plus any necessary assets.</p><div class="prompt-window"><div class="prompt-window-header">Prompt</div><pre><code>Inspect this project and propose the simplest way to deploy it on Vercel.
+Identify the entry point, required files, build steps and any backend requirements.
+Check for private data and secrets. Do not publish anything yet.</code></pre></div><h3 class="subhead-accent">Step 2: Choose a deployment method</h3><p>Create or sign in to your Vercel account. Use a course-approved account and check plan terms and limits before enabling paid services.</p><div class="example"><p><strong>Option A — Direct deployment:</strong> For a simple static project, use <a href="https://vercel.com/drop">Vercel Drop</a> to upload the reviewed website folder. Alternatively, ask your agent to help use the Vercel command-line tool.</p><p><strong>Option B — Connect GitHub:</strong> Ask your agent to help create or update a repository with the reviewed files. In Vercel, import the repository as a new project, check the project root and build settings, and deploy. Later changes pushed to the connected production branch can trigger a new production deployment.</p></div><p>See the <a href="https://vercel.com/docs/deployments">official deployment documentation</a> if the interface changes.</p><h3 class="subhead-accent">Step 3: Verify the deployed website</h3><p>Open the production URL from the Vercel project dashboard. Test links, charts and data loading in a separate browser or device. Check that the intended audience can access it. A successful build does not establish that the application works correctly.</p><h3 class="subhead-accent">Step 4: Update the same website</h3><p>Save a copy of the verified project, make a small change, test locally, and deploy the updated files to the same Vercel project. If using GitHub, push the approved change to the connected branch. If using the CLI, ask the agent to deploy to the existing project. Verify that the stable production URL shows the update.</p><div class="example"><p><strong>Local:</strong> changes on your computer. <strong>Preview:</strong> a separately deployed version for testing. <strong>Production:</strong> the version your users normally access. Editing a local file does not automatically change production.</p></div><div class="example"><p><strong>Running example: customer feedback.</strong> Once the form is deployed, customers can open it using the same URL. A QR code can simply point to that URL. But if the form saves responses only in each customer’s browser, the owner cannot collect them centrally. Hosting solves access to the form, not shared data storage. We will investigate this in the next lesson.</p></div><h2>Before sharing</h2><ul><li>Use only approved public or synthetic data. Inspect the files being published, not just what is visible on screen.</li><li>Never upload passwords, API keys or confidential files.</li><li>A private repository does not automatically make a deployed website private. Check access separately.</li><li>Know who owns the hosting account and who can update or remove the website.</li><li>Check hosting limits and costs. A course prototype is not necessarily suitable for business use.</li></ul><div class="callout warn"><span class="callout-label">Remember</span>A link that is difficult to guess is not access control. We will examine private data and user permissions in the next lesson.</div><h2>Exercise: Publish and update a website</h2><ol><li>Choose a previously built dashboard or calculator and review the files.</li><li>Deploy it on Vercel using your chosen method.</li><li>Open the production URL and test its main features.</li><li>Share the URL with a classmate and ask them to verify access.</li><li>Change a heading locally, redeploy to the same project, and verify the original production URL shows the change.</li></ol><p><strong>Reflection:</strong> Where are the local source files, the deployed files and the URL managed? What would happen if you deleted your local copy?</p><a class="next-cta" href="/course/05-scaling/web-application-architecture.html"><div><div class="next-cta-label">Next · Page 2 of 6</div><div class="next-cta-title">Understand how web applications work</div></div><div class="next-cta-arrow">→</div></a></article>
+</div>
+<footer class="site-footer">
     Building Business Solutions with AI · Developed by Xiaoyang Long and Jordan Tong · © 2026 Xiaoyang Long and Jordan Tong · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="/about/">About this site</a>
-  </footer>
-  <script src="/assets/script.js"></script>
+</footer>
+<script src="/assets/script.js"></script>
 </body>
 </html>

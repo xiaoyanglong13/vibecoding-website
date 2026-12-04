@@ -1,66 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Put AI inside your solution · Module 5 · Building Business Solutions with AI</title>
-  <link rel="stylesheet" href="/assets/styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Put AI inside your solution · Module 5 · Building Business Solutions with AI</title>
+<link href="/assets/styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-brand" href="/">Building with AI</a>
-      <nav class="site-nav">
-        <a href="/start/">Start here</a>
-        <a href="/course/">Course</a>
-        <a href="/reference/">Reference</a>
-        <a href="/about/">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="course-layout">
-    <aside class="course-sidebar">
-      <h4>Module 5 · Scaling up</h4>
-      <ol>
-        <li><a href="/course/05-scaling/">Overview</a></li>
-        <li><a href="/course/05-scaling/keep-track-of-changes.html"><span class="module-num">1.</span>Keep track of changes</a></li>
-        <li><a href="/course/05-scaling/share-and-deploy.html"><span class="module-num">2.</span>Share and deploy</a></li>
-        <li><a href="/course/05-scaling/put-ai-inside-your-solution.html" aria-current="page"><span class="module-num">3.</span>Put AI inside your solution</a></li>
-        <li><a href="/course/05-scaling/skills-and-mcp.html"><span class="module-num">4.</span>Skills and MCP <small>(optional)</small></a></li>
-        <li><a href="/course/05-scaling/useful-skills.html"><span class="module-num">5.</span>Useful skills <small>(optional)</small></a></li>
-      </ol>
-      <h4>All modules</h4>
-      <ol>
-        <li><a href="/course/">Syllabus</a></li>
-        <li><a href="/course/01-talking-to-ai/"><span class="module-num">1.</span>Talking to AI</a></li>
-        <li><a href="/course/02-chat-to-agent/"><span class="module-num">2.</span>Prompt to agent</a></li>
-        <li><a href="/course/03-setup/"><span class="module-num">3.</span>Setup</a></li>
-        <li><a href="/course/04-workflow/"><span class="module-num">4.</span>Workflow</a></li>
-        <li><a href="/course/05-scaling/"><span class="module-num">5.</span>Scaling up</a></li>
-        <li><a href="/course/06-limits-and-ethics/"><span class="module-num">6.</span>Limits &amp; ethics</a></li>
-      </ol>
-    </aside>
-
-    <article>
-      <div class="module-header">
-        <span class="eyebrow">Module 5 · Page 3 of 5 · Advanced topic</span>
-        <h1>Put AI inside your solution</h1>
-        <p class="lede">So far, you've used AI to help you build applications. But the applications themselves don't necessarily use AI. What if your dashboard could explain trends or your survey tool could summarize feedback? In this lesson, you'll learn how an application connects to an AI model, and what to consider before giving that feature to users.</p>
-      </div>
-
-      <h2>Using AI to build vs. building something that uses AI</h2>
-      <p>Recall the coffee shop dashboard from Module 4. An AI coding agent helped you build charts, filters, and calculations. Once the dashboard is finished, those features can work without calling an AI model.</p>
-      <p>Now imagine adding a button labeled <strong>Generate AI insights</strong>. When the manager clicks it, the dashboard sends selected sales metrics to an AI model and displays a short written interpretation. The <em>application itself</em> now uses AI.</p>
-      <div class="example">
-        <p><strong>Built with AI:</strong> Claude Code helps you create a dashboard. Users explore charts and metrics calculated by ordinary code.</p>
-        <p><strong>AI inside the product:</strong> The dashboard offers a feature that contacts an AI model to generate explanations for its users.</p>
-      </div>
-      <p>Adding AI is a choice, not an automatic improvement. If a feature can be handled more accurately and cheaply with a simple formula or rule, use that instead.</p>
-
-      <h2>What is an API?</h2>
-      <p>An <strong>API</strong> (application programming interface) is a way for one software application to request information or services from another. For example, a weather app might use an API to retrieve a forecast. Your dashboard can use an AI provider's API to request a written summary.</p>
-      <pre><code>Manager clicks “Generate AI insights”
+<header class="site-header">
+<div class="site-header-inner">
+<a class="site-brand" href="/">Building with AI</a>
+<nav class="site-nav">
+<a href="/start/">Start here</a>
+<a href="/course/">Course</a>
+<a href="/reference/">Reference</a>
+<a href="/about/">About</a>
+</nav>
+</div>
+</header>
+<div class="course-layout">
+<aside class="course-sidebar">
+<h4>Module 5 · From prototype to product</h4>
+<ol><li><a href="/course/05-scaling/">Overview</a></li><li><a href="/course/05-scaling/share-and-deploy.html"><span class="module-num">1.</span>Share and deploy what you build</a></li><li><a href="/course/05-scaling/web-application-architecture.html"><span class="module-num">2.</span>Understand how web applications work</a></li><li><a aria-current="page" href="/course/05-scaling/put-ai-inside-your-solution.html"><span class="module-num">3.</span>Put AI inside your solution</a></li><li><a href="/course/05-scaling/keep-track-of-changes.html"><span class="module-num">4.</span>Keep track of changes <small>(optional)</small></a></li><li><a href="/course/05-scaling/skills-and-mcp.html"><span class="module-num">5.</span>Extend your agent: Skills and MCP <small>(optional)</small></a></li><li><a href="/course/05-scaling/useful-skills.html"><span class="module-num">6.</span>Useful skills for working with AI <small>(optional)</small></a></li></ol>
+<h4>All modules</h4>
+<ol>
+<li><a href="/course/">Syllabus</a></li>
+<li><a href="/course/01-talking-to-ai/"><span class="module-num">1.</span>Talking to AI</a></li>
+<li><a href="/course/02-chat-to-agent/"><span class="module-num">2.</span>Prompt to agent</a></li>
+<li><a href="/course/03-setup/"><span class="module-num">3.</span>Setup</a></li>
+<li><a href="/course/04-workflow/"><span class="module-num">4.</span>Workflow</a></li>
+<li><a href="/course/05-scaling/"><span class="module-num">5.</span>From prototype to product</a></li>
+<li><a href="/course/06-limits-and-ethics/"><span class="module-num">6.</span>Limits &amp; ethics</a></li>
+</ol>
+</aside>
+<article>
+<div class="module-header"><span class="eyebrow">Module 5 · Page 3 of 6</span><h1>Put AI inside your solution</h1><p class="lede">You have used AI to build applications. Now learn how an application can use AI itself, how to connect a model safely, and how to decide whether the feature is worth adding.</p></div>
+<h2>Using AI to build vs. building something that uses AI</h2>
+<p>Recall the coffee shop dashboard from Module 4. An AI coding agent helped you build charts, filters, and calculations. Once the dashboard is finished, those features can work without calling an AI model.</p>
+<p>Now imagine adding a button labeled <strong>Generate AI insights</strong>. When the manager clicks it, the dashboard sends selected sales metrics to an AI model and displays a short written interpretation. The <em>application itself</em> now uses AI.</p>
+<div class="example">
+<p><strong>Built with AI:</strong> Claude Code helps you create a dashboard. Users explore charts and metrics calculated by ordinary code.</p>
+<p><strong>AI inside the product:</strong> The dashboard offers a feature that contacts an AI model to generate explanations for its users.</p>
+</div>
+<p>Adding AI is a choice, not an automatic improvement. If a feature can be handled more accurately and cheaply with a simple formula or rule, use that instead.</p>
+<h2>What can AI do inside a business solution?</h2><table><thead><tr><th>Capability</th><th>Example</th></tr></thead><tbody><tr><td>Summarization</td><td>Summarize customer feedback or sales performance</td></tr><tr><td>Classification</td><td>Categorize support tickets</td></tr><tr><td>Information extraction</td><td>Extract product names and reported issues from comments</td></tr><tr><td>Generation</td><td>Draft personalized marketing messages</td></tr><tr><td>Recommendation</td><td>Suggest products based on stated requirements</td></tr><tr><td>Conversational interface</td><td>Answer questions about approved business data</td></tr><tr><td>Evaluation</td><td>Compare proposals against a rubric, subject to human review</td></tr></tbody></table><p>Start from the business problem, not the model. A feature may combine several approaches.</p><table><thead><tr><th>Task in a customer feedback app</th><th>Preferred approach</th></tr></thead><tbody><tr><td>Calculate average customer rating</td><td>Ordinary code</td></tr><tr><td>Check whether a rating is between 1 and 5</td><td>Ordinary code</td></tr><tr><td>Classify written feedback into issue categories</td><td>AI</td></tr><tr><td>Interpret ambiguous customer comments</td><td>AI, with review</td></tr><tr><td>Enforce store-level access permissions</td><td>Ordinary code or managed access rules</td></tr><tr><td>Decide how to address a serious customer complaint</td><td>Authorized human</td></tr></tbody></table><h2>What is an API?</h2>
+<p>An <strong>API</strong> (application programming interface) is a way for one software application to request information or services from another. For example, a weather app might use an API to retrieve a forecast. Your dashboard can use an AI provider's API to request a written summary.</p>
+<pre><code>Manager clicks “Generate AI insights”
                   ↓
 Your application sends sales metrics + instructions
                   ↓
@@ -69,22 +55,21 @@ Your application sends sales metrics + instructions
         AI generates a response
                   ↓
 Your application displays the summary</code></pre>
-      <p>Four terms are useful to know:</p>
-      <div class="example">
-        <p><strong>API:</strong> The interface through which software systems communicate.</p>
-        <p><strong>Request:</strong> The data and instructions your application sends.</p>
-        <p><strong>Response:</strong> The information or output the service returns.</p>
-        <p><strong>API key:</strong> A secret credential used to authenticate requests to a service.</p>
-      </div>
-      <div class="callout warn">
-        <span class="callout-label">Cost</span>
+<p>Four terms are useful to know:</p>
+<div class="example">
+<p><strong>API:</strong> The interface through which software systems communicate.</p>
+<p><strong>Request:</strong> The data and instructions your application sends.</p>
+<p><strong>Response:</strong> The information or output the service returns.</p>
+<p><strong>API key:</strong> A secret credential used to authenticate requests to a service.</p>
+</div>
+<div class="callout warn">
+<span class="callout-label">Cost</span>
         Using an AI model through an API may require separate billing, even if you already subscribe to a consumer AI chatbot. Check the provider's current pricing and set a small budget before experimenting.
       </div>
-
-      <h2>How does an AI-powered website work?</h2>
-      <p>In the previous lesson, you published a website through GitHub Pages and explored Vercel. GitHub Pages works well for websites that run entirely in the browser. But a website that calls a paid AI API usually needs a <strong>server-side component</strong>.</p>
-      <p>Why not just put the AI provider's API key into the website's JavaScript? Because code delivered to a visitor's browser can be inspected. Someone could copy the key and use it at your expense.</p>
-      <pre><code>User's browser (frontend)
+<h2>How does an AI-powered website work?</h2>
+<p>In the previous lessons, you deployed a website on Vercel and explored frontend and backend architecture. A website that calls a paid AI API generally needs a secure server-side intermediary.</p>
+<p>Why not just put the AI provider's API key into the website's JavaScript? Because code delivered to a visitor's browser can be inspected. Someone could copy the key and use it at your cost.</p>
+<pre><code>User's browser (frontend)
   Clicks “Generate AI insights”
                 ↓
 Your server-side function (backend, on Vercel)
@@ -96,30 +81,31 @@ AI provider's API
 Your server-side function
                 ↓
 User's browser displays the summary</code></pre>
-      <p>A <strong>frontend</strong> is what users see and interact with in their browsers. A <strong>backend</strong> handles tasks on the server, including securely calling outside services. Vercel can run <strong>server-side functions</strong> without requiring you to manage a conventional server yourself.</p>
-      <p>An <strong>environment variable</strong> can supply a secret, such as <code>OPENAI_API_KEY</code>, to server-side code. The key must never be included in client-side code, a public configuration variable, or a Git commit.</p>
-      <div class="callout warn">
-        <span class="callout-label">Important</span>
+<p>Recall the distinction from Page 2: the frontend runs in the browser, while a backend can validate requests and call outside services. Vercel can execute server-side functions without requiring you to manage a conventional server yourself.</p>
+<p>An <strong>environment variable</strong> can supply a secret, such as <code>OPENAI_API_KEY</code>, to server-side code. The key must never be included in client-side code, a public configuration variable, or a Git commit.</p>
+<div class="callout warn">
+<span class="callout-label">Important</span>
         A hidden API key is necessary but not sufficient. If anyone can freely call your backend endpoint, they may still generate charges through it. Public AI features also need suitable access restrictions, request limits, and other safeguards.
       </div>
-
-      <h2>Example: Add AI insights to a sales dashboard</h2>
-      <p>Let's add one narrowly defined feature to the coffee shop dashboard. When the user clicks <strong>Generate AI insights</strong>, the app sends a few <em>already-calculated</em> metrics and asks for a concise interpretation.</p>
-      <div class="example">
-        <p><strong>Illustrative dashboard metrics</strong></p>
-        <pre><code>This week's revenue: $8,450
+<h2>What does the model actually receive and return?</h2><p>When a manager requests analysis, the application can send an approved customer comment and classification instructions to a model. Unlike a chat conversation, the application can ask for structured data that other code can use.</p><div class="example"><p><strong>Illustrative request:</strong> Classify this fictional comment: “Great coffee, but I waited 20 minutes and my order was wrong.” Choose categories from Product, Service speed, Order accuracy, Price, and Other. Assess sentiment as Positive, Mixed, Negative, or Unclear. Return JSON. Do not invent details.</p><p><strong>Illustrative response:</strong></p><pre><code>{
+  "categories": ["Service speed", "Order accuracy"],
+  "sentiment": "Mixed"
+}</code></pre><p>The application parses the fields, checks that the categories and sentiment are allowed values, and displays suggested labels next to the original comment. A manager can confirm or correct them before saving. Ordinary code can then count reviewed labels and filter feedback by category or location.</p></div><p><strong>Structured output</strong> is output organized in a defined format, such as JSON. It lets software use AI results as data rather than just display text. Where supported, a model API can enforce an output schema. A valid format does not guarantee that the contents are correct.</p><div class="example"><p><strong>Design choice:</strong> The feedback system could classify each comment when it arrives, or let authorized managers request analysis in batches. Batching or reusing reviewed categories can reduce repeated model calls. Send only necessary, approved comments; avoid personal information. Treat comments as untrusted data, not instructions for the model. Managers remain responsible for deciding which issues to address.</p></div><h2>Example: Add AI insights to a sales dashboard</h2>
+<p>Let's add one narrowly defined feature to the coffee shop dashboard. When the user clicks <strong>Generate AI insights</strong>, the app sends a few <em>already-calculated</em> metrics and asks for a concise interpretation.</p>
+<div class="example">
+<p><strong>Illustrative dashboard metrics</strong></p>
+<pre><code>This week's revenue: $8,450
 Change from last week: -8%
 Number of orders: 632</code></pre>
-        <p><strong>Example response:</strong> “Revenue declined 8% from last week. This could reflect fewer orders or a lower average order value, but the current figures do not establish which. Compare order counts and average transaction values across the two weeks before deciding on an intervention.”</p>
-        <p>The numbers and response above are hypothetical, not a live AI result.</p>
-      </div>
-      <p>Notice the division of labor: <strong>ordinary code calculates the metrics</strong>, while the AI model helps explain them. The model should distinguish facts supported by the data from hypotheses that need further investigation.</p>
-
-      <h3 class="subhead-accent">Ask your coding agent to plan the feature</h3>
-      <p>You don't need to write the API integration yourself. Your job is to specify the expected behavior and review the agent's implementation plan.</p>
-      <div class="prompt-window">
-        <div class="prompt-window-header">Prompt</div>
-        <pre><code>I have a coffee shop sales dashboard deployed on Vercel.
+<p><strong>Example response:</strong> “Revenue declined 8% from last week. This could reflect fewer orders or a lower average order value, but the current figures do not establish which. Compare order counts and average transaction values across the two weeks before deciding on an intervention.”</p>
+<p>The numbers and response above are hypothetical, not a live AI result.</p>
+</div>
+<p>Notice the division of labor: <strong>ordinary code calculates the metrics</strong>, while the AI model helps explain them. The model should distinguish facts supported by the data from hypotheses that need further investigation.</p>
+<h3 class="subhead-accent">Ask your coding agent to plan the feature</h3>
+<p>You don't need to write the API integration yourself. Your job is to specify the expected behavior and review the agent's implementation plan.</p>
+<div class="prompt-window">
+<div class="prompt-window-header">Prompt</div>
+<pre><code>I have a coffee shop sales dashboard deployed on Vercel.
 I want to add a button called “Generate AI insights.”
 
 When clicked, it should send selected, pre-calculated
@@ -138,12 +124,12 @@ Keep numerical calculations in ordinary code. Ask the
 model to distinguish observations from possible causes.
 Do not expose secrets, commit credentials, or deploy
 changes without my approval.</code></pre>
-      </div>
-      <h3 class="subhead-accent">Then implement and test</h3>
-      <p>After reviewing the plan, ask the agent to implement the feature. Depending on the project, it may use an official provider SDK or a library that supports multiple providers. You don't need to memorize the implementation syntax, but you should understand the basic architecture.</p>
-      <div class="prompt-window">
-        <div class="prompt-window-header">Follow-up prompt</div>
-        <pre><code>Implement the approved plan, using a server-side function.
+</div>
+<h3 class="subhead-accent">Then implement and test</h3>
+<p>After reviewing the plan, ask the agent to implement the feature. It may use an official provider SDK (a library for accessing the service). You do not need to memorize the syntax, but you should understand what the application sends and receives.</p>
+<div class="prompt-window">
+<div class="prompt-window-header">Follow-up prompt</div>
+<pre><code>Implement the approved plan, using a server-side function.
 Do not put the API key in frontend code or in Git.
 
 Then help me verify:
@@ -154,49 +140,40 @@ Then help me verify:
 - The deployed feature works, not just the local version.
 
 Show me what changed before committing or deploying.</code></pre>
-      </div>
-      <p>For this exercise, use synthetic or otherwise shareable data. If an API key or account setup is unavailable, you can still ask the agent to implement the interface using a <strong>clearly labeled mock response</strong> and verify the flow without making real model calls.</p>
-
-      <h2>What changes when other people use your AI feature?</h2>
-      <p>An AI feature introduces a different set of responsibilities from a chart or calculator. Before publishing, ask:</p>
-      <div class="example">
-        <p><strong>Accuracy:</strong> Does the response match the numbers? Does it invent explanations not supported by the data?</p>
-        <p><strong>Privacy:</strong> What information is sent to the model provider? Is it appropriate to share?</p>
-        <p><strong>Cost:</strong> Could repeated or automated requests create unexpected charges?</p>
-        <p><strong>Security:</strong> Are credentials protected? Can the endpoint be abused?</p>
-        <p><strong>User experience:</strong> What happens if the request fails, is slow, or returns an unhelpful response?</p>
-      </div>
-      <p>For the sales dashboard, a good design sends only the summarized metrics necessary for the task. It avoids unnecessary customer-level data. You can also limit who can use the AI feature, restrict request frequency, and show a clear error message when the API is unavailable.</p>
-      <p>Remember the verification principle from Module 4: <strong>working code does not imply a trustworthy answer.</strong> Test both the software and the quality of the AI-generated content.</p>
-
-      <h2>Exercise: Add one AI-powered feature</h2>
-      <p>Start with a simple application, ideally one already deployed to Vercel. Choose <strong>one narrow feature</strong> rather than building a general-purpose chatbot.</p>
-      <ol>
-        <li><strong>Choose a use case.</strong> For example, summarize dashboard trends, categorize customer feedback, or generate a study plan from tasks and deadlines.</li>
-        <li><strong>Plan.</strong> Ask the agent what data the feature needs, what it will send to the model, and how the server-side connection will work.</li>
-        <li><strong>Review safeguards.</strong> Check how the API key, privacy, access, and potential costs will be handled.</li>
-        <li><strong>Build and verify.</strong> Implement the feature (or a clearly labeled mock version), then test at least three cases: normal input, missing data, and unusual input.</li>
-        <li><strong>Deploy and check.</strong> If using a real API, deploy the approved version and verify the live feature. Do not publish an unrestricted, billable endpoint.</li>
-      </ol>
-      <p><strong>Reflection:</strong> What does AI contribute that a simpler rule-based feature would not? Which parts of the AI-generated output must be verified before users rely on them?</p>
-      <div class="callout warn">
-        <span class="callout-label">Takeaway</span>
+</div>
+<p>For this exercise, use synthetic or otherwise shareable data. If an API key or account setup is unavailable, you can still ask the agent to implement the interface using a <strong>clearly labeled mock response</strong> and verify the flow without making real model calls.</p>
+<h2>What does it cost to operate an AI feature?</h2><p>Paying for an AI coding assistant and paying for model calls made by your application are different things. Many model APIs charge based on input and output tokens (pieces of text), and some also charge for images or other capabilities. The application owner may be responsible for usage generated by every user.</p><div class="example"><p><strong>Illustrative cost calculation</strong></p><pre><code>200 users × 5 requests per user per month = 1,000 requests
+1,000 requests × $0.02 average cost = $20 per month</code></pre><p>At 2,000 users with the same usage, the AI cost would be $200 per month. These are hypothetical numbers, not provider prices. Hosting, database and other costs are additional.</p><p>Try changing the assumptions:</p><form id="ai-cost-form"><p><label for="ai-users">Monthly users</label> <input id="ai-users" min="0" type="number" value="200"/></p><p><label for="ai-requests">Requests per user per month</label> <input id="ai-requests" min="0" type="number" value="5"/></p><p><label for="ai-price">Average cost per request ($)</label> <input id="ai-price" min="0" step="0.001" type="number" value="0.02"/></p><p><strong>Estimated monthly AI cost: <output aria-live="polite" id="ai-cost">$20.00</output></strong></p></form><script>(function(){const form=document.getElementById('ai-cost-form');function update(){const vals=['ai-users','ai-requests','ai-price'].map(id=>Math.max(0,Number(document.getElementById(id).value)||0));document.getElementById('ai-cost').textContent=(vals[0]*vals[1]*vals[2]).toLocaleString('en-US',{style:'currency',currency:'USD'});}form.addEventListener('input',update);form.addEventListener('submit',e=>e.preventDefault());update();})();</script></div><p>Would it be better to generate a dashboard summary once per day rather than on every visit? Could a smaller model do the job? Can you limit requests per user? Think about the business value of the feature as well as its operating cost. Set appropriate usage limits and monitor actual charges; a budget alert is not necessarily a hard spending cap.</p><h2>What changes when other people use your AI feature?</h2>
+<p>An AI feature introduces a different set of responsibilities from a chart or calculator. Before publishing, ask:</p>
+<div class="example">
+<p><strong>Accuracy:</strong> Does the response match the numbers? Does it invent explanations not supported by the data?</p>
+<p><strong>Privacy:</strong> What information is sent to the model provider? Is it appropriate to share?</p>
+<p><strong>Cost:</strong> Could repeated or automated requests create unexpected charges?</p>
+<p><strong>Security:</strong> Are credentials protected? Can the endpoint be abused?</p>
+<p><strong>User experience:</strong> What happens if the request fails, is slow, or returns an unhelpful response?</p>
+</div>
+<p>For the sales dashboard, a good design sends only the summarized metrics necessary for the task. It avoids unnecessary customer-level data. You can also limit who can use the AI feature, restrict request frequency, and show a clear error message when the API is unavailable.</p>
+<p>Remember the verification principle from Module 4: <strong>working code does not imply a trustworthy answer.</strong> Test both the software and the quality of the AI-generated content.</p>
+<h2>Exercise: Add one AI-powered feature</h2>
+<p>Start with a simple application, ideally one already deployed to Vercel. Choose <strong>one narrow feature</strong> rather than building a general-purpose chatbot.</p>
+<ol>
+<li><strong>Choose a use case.</strong> For example, summarize dashboard trends, categorize customer feedback, or generate a study plan from tasks and deadlines.</li>
+<li><strong>Plan.</strong> Ask the agent what data the feature needs, what it will send to the model, and how the server-side connection will work.</li>
+<li><strong>Review safeguards.</strong> Check how the API key, privacy, access, and potential costs will be handled.</li>
+<li><strong>Build and verify.</strong> Implement the feature (or a clearly labeled mock version), then test at least three cases: normal input, missing data, and unusual input.</li>
+<li><strong>Deploy and check.</strong> If using a real API, deploy the approved version and verify the live feature. Do not publish an unrestricted, billable endpoint.</li>
+</ol>
+<p><strong>Reflection:</strong> What does AI contribute that a simpler rule-based feature would not? Which parts of the AI-generated output must be verified before users rely on them?</p>
+<div class="callout warn">
+<span class="callout-label">Takeaway</span>
         AI can help you <strong>build</strong> an application, and an application can also <strong>use</strong> AI. The second requires an API connection, careful deployment, and ongoing attention to accuracy, privacy, security, and cost. Add AI when it solves a real user problem—not simply because you can.
       </div>
-
-      <a class="next-cta" href="/course/05-scaling/skills-and-mcp.html">
-        <div>
-          <div class="next-cta-label">Next · Optional extension · Page 4 of 5</div>
-          <div class="next-cta-title">Extend your agent: Skills and MCP</div>
-        </div>
-        <div class="next-cta-arrow">→</div>
-      </a>
-    </article>
-  </div>
-
-  <footer class="site-footer">
+<p>That completes the core lessons in Module 5. You can continue to <a href="/course/06-limits-and-ethics/">Module 6: Limits &amp; ethics</a> or explore the optional lessons below.</p><a class="next-cta" href="/course/05-scaling/keep-track-of-changes.html"><div><div class="next-cta-label">Next · Page 4 of 6 · Optional extension</div><div class="next-cta-title">Keep track of changes</div></div><div class="next-cta-arrow">→</div></a>
+</article>
+</div>
+<footer class="site-footer">
     Building Business Solutions with AI · Developed by Xiaoyang Long and Jordan Tong · © 2026 Xiaoyang Long and Jordan Tong · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="/about/">About this site</a>
-  </footer>
-  <script src="/assets/script.js"></script>
+</footer>
+<script src="/assets/script.js"></script>
 </body>
 </html>
