@@ -74,7 +74,7 @@ Pages marked ✅ are built and have content. Pages marked 🚧 are stubs or plac
 │   │   ├── /course/05-scaling/keep-track-of-changes        (page 4, optional)             ✅
 │   │   ├── /course/05-scaling/skills-and-mcp               (page 5, optional)             ✅
 │   │   ├── /course/05-scaling/useful-skills               (page 6, optional)             ✅
-│   │   └── /course/05-scaling/customer-feedback-demo      (classroom demo, linked from page 2) ✅
+│   │   └── /course/05-scaling/customer-feedback-demo      (classroom demo, no longer linked from page 2 as of 2026-12-04) ✅
 │   └── /course/06-limits-and-ethics                                                       ✅ all 5 sub-pages built
 │       ├── /course/06-limits-and-ethics/protect-the-information                          ✅
 │       ├── /course/06-limits-and-ethics/control-agent-actions                            ✅
