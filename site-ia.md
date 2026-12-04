@@ -67,14 +67,14 @@ Pages marked ✅ are built and have content. Pages marked 🚧 are stubs or plac
 │   │   ├── /course/04-workflow/use-case-event-recap        (Use case I)                  ✅
 │   │   ├── /course/04-workflow/use-case-model-automation    (Use case II)                ✅
 │   │   └── /course/04-workflow/use-case-coffee-dashboard    (Use case III)               ✅
-│   ├── /course/05-scaling                                                                 ✅ all 6 numbered sub-pages plus the use case built
+│   ├── /course/05-scaling                                                                 ✅ all 7 sub-pages built
 │   │   ├── /course/05-scaling/share-and-deploy            (page 1, core)                 ✅
 │   │   ├── /course/05-scaling/web-application-architecture (page 2, core)                ✅
 │   │   ├── /course/05-scaling/put-ai-inside-your-solution (page 3, core)                 ✅
-│   │   ├── /course/05-scaling/use-case-negotiation-bot    (use case, unnumbered, after page 3) ✅
-│   │   ├── /course/05-scaling/keep-track-of-changes        (page 4, optional)             ✅
-│   │   ├── /course/05-scaling/skills-and-mcp               (page 5, optional)             ✅
-│   │   └── /course/05-scaling/useful-skills               (page 6, optional)             ✅
+│   │   ├── /course/05-scaling/use-case-negotiation-bot    (page 4, core use case)      ✅
+│   │   ├── /course/05-scaling/keep-track-of-changes        (page 5, optional)             ✅
+│   │   ├── /course/05-scaling/skills-and-mcp               (page 6, optional)             ✅
+│   │   └── /course/05-scaling/useful-skills               (page 7, optional)             ✅
 │   └── /course/06-limits-and-ethics                                                       ✅ all 5 sub-pages built
 │       ├── /course/06-limits-and-ethics/protect-the-information                          ✅
 │       ├── /course/06-limits-and-ethics/control-agent-actions                            ✅
@@ -595,6 +595,11 @@ course-page copies carry the same updated chips.
 > current).
 
 ### Module 5 — From prototype to product (`/course/05-scaling`)
+**Update (2026-12-04, numbering):** The negotiation use case is now numbered
+Page 4 of 7 (from `module5-negotiation-numbered.zip`). Keep track of changes,
+Skills and MCP, and Useful skills moved to pages 5, 6 and 7 (all optional).
+Sidebars and "Page N of 7" labels were updated throughout.
+
 **Update (2026-12-04, later):** Added unnumbered `use-case-negotiation-bot.html`
 ("Build a buyer negotiation bot") after page 3, from `module5-negotiation-update.zip`.
 It appears in every Module 5 sidebar and as a card on the overview, and page 3's
@@ -892,7 +897,7 @@ These are all worth adding in v2 once the content is proven. Building them in v1
 | Module 2 `/course/02-chat-to-agent` | ✅ Fully written (3 sub-pages + index) |
 | Module 3 `/course/03-setup` | ✅ All 9 sub-pages built (`why-move-beyond-browser`, `install-claude-code`, `install-macos`, `install-windows`, `login`, `using-vscode`, `terminal-basics`, `use-case-segmentation`, `appendix-opencode`) |
 | Module 4 `/course/04-workflow` | ✅ All 9 sub-pages built (`planning`, `information-environment`, `specifying-the-task`, `verify-before-you-trust`, `memory`, `helpful-tips`, `use-case-event-recap`, `use-case-model-automation`, `use-case-coffee-dashboard`) — the three use cases show the task and verification only (solutions removed 2026-11-30) |
-| Module 5 `/course/05-scaling` | ✅ Overview and all 6 numbered sub-pages plus the use case built (3 core, 3 optional); demo file removed 2026-12-04; retitled "From prototype to product" 2026-12-04 |
+| Module 5 `/course/05-scaling` | ✅ Overview and all 7 sub-pages built (4 core including the negotiation use case as page 4, 3 optional); demo file removed 2026-12-04; retitled "From prototype to product" 2026-12-04 |
 | Module 6 `/course/06-limits-and-ethics` | ✅ All 4 sub-pages built (`protect-the-information`, `control-agent-actions`, `real-cost`, `when-not-to-vibecode`) |
 | Chapter resources `/cases/*` | ✅ Downloadable files retained; standalone library and category pages removed for now |
 | Reference `/reference` | 🚧 Stub with planned sections listed |
